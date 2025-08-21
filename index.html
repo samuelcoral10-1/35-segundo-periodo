@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Tracking Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .dashboard {
+      max-width: 1000px;
+      width: 100%;
+    }
+    .menu {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .menu-btn {
+      background: #1e293b;
+      border: none;
+      color: rgb(58, 58, 58);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .menu-btn:hover {
+      background: #475569;
+    }
+
+    .menu-btn.active {
+      background: #6366f1;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+    .hours {
+      font-size: 2rem;
+      margin: 0;
+    }
+    @media (max-width: 768px) {
+      .menu-btn {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+      }
+      .card h3 {
+        font-size: 1rem;
+      }
+      .hours {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      .cards {
+        grid-template-columns: 1fr; 
+      }
+      .menu {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .menu-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="menu">
+      <button class="menu-btn active" data-period="daily">Diario</button>
+      <button class="menu-btn" data-period="weekly">Semanal</button>
+      <button class="menu-btn" data-period="monthly">Mensual</button>
+    </nav>
+
+    <!-- Tarjetas -->
+    <div class="cards">
+      <div class="card" data-activity="work">
+        <h3>Trabajo</h3>
+        <p class="hours">0hrs</p>
+      </div>
+      <div class="card" data-activity="play">
+        <h3>Juego</h3>
+        <p class="hours">0hrs</p>
+      </div>
+      <div class="card" data-activity="study">
+        <h3>Estudio</h3>
+        <p class="hours">0hrs</p>
+      </div>
+      <div class="card" data-activity="exercise">
+        <h3>Ejercicio</h3>
+        <p class="hours">0hrs</p>
+      </div>
+      <div class="card" data-activity="social">
+        <h3>Social</h3>
+        <p class="hours">0hrs</p>
+      </div>
+      <div class="card" data-activity="selfcare">
+        <h3>Cuidado Personal</h3>
+        <p class="hours">0hrs</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dailyData = {
+      work: 8,
+      play: 2,
+      study: 3,
+      exercise: 2,
+      social: 3,
+      selfcare: 6
+    };
+
+    const buttons = document.querySelectorAll(".menu-btn");
+    const cards = document.querySelectorAll(".card");
+
+    function updateCards(period) {
+      cards.forEach(card => {
+        const activity = card.dataset.activity;
+        let value = dailyData[activity];
+
+        if (period === "weekly") value *= 7;
+        if (period === "monthly") value *= 30;
+
+        card.querySelector(".hours").textContent = `${value}hrs`;
+      });
+    }
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateCards(btn.dataset.period);
+      });
+    });
+    updateCards("daily");
+  </script>
+</body>
+</html>
+
+
+
+
+
